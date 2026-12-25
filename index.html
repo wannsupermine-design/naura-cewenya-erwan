@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Untuk Kamu, Semestaku ❤️</title>
+  <meta name="description" content="Sebuah hadiah kecil, dibuat dengan sepenuh hati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+</head>
+<body>
+
+  <!-- ══════════ AMPLOP PEMBUKA ══════════ -->
+  <div id="envelope-overlay" aria-label="Amplop hadiah, ketuk untuk membuka">
+    <div class="env-stars"></div>
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <p class="env-letter-title">Untuk kamu…</p>
+          <p class="env-letter-line"></p>
+          <p class="env-letter-line short"></p>
+          <p class="env-letter-heart">❤</p>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal"><span>❤</span></div>
+      </div>
+      <p class="env-hint">ketuk amplopnya untuk membuka ✨</p>
+    </div>
+  </div>
+
+  <!-- ══════════ LATAR & EFEK GLOBAL ══════════ -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div id="cursor-trail-root" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════ TOPBAR ══════════ -->
+  <header class="topbar" id="topbar">
+    <div class="brand"><span class="brand-heart">❤</span><span class="brand-text">untuk<span id="brand-name">kamu</span></span></div>
+    <button id="music-toggle" class="music-btn" aria-label="Putar / jeda musik" title="Musik">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- ══════════ NAVIGASI TITIK ══════════ -->
+  <nav class="dot-nav" id="dot-nav" aria-label="Navigasi bagian"></nav>
+
+  <main id="main">
+
+    <!-- ══════════ HERO · PARALLAX 2.5D ══════════ -->
+    <section class="section hero" id="hero" data-nav="Pembuka">
+      <div class="parallax-stage" id="parallax-stage">
+        <div class="p-layer moon-layer" data-depth="0.15"><div class="moon"></div></div>
+        <div class="p-layer cloud-layer c1" data-depth="0.3"><div class="cloud"></div></div>
+        <div class="p-layer cloud-layer c2" data-depth="0.45"><div class="cloud small"></div></div>
+        <div class="p-layer hills-layer" data-depth="0.6">
+          <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,220 C240,140 420,260 720,200 C1020,140 1200,240 1440,180 L1440,320 L0,320 Z" fill="rgba(255,107,157,0.10)"/>
+            <path d="M0,260 C300,200 560,300 860,250 C1120,210 1300,280 1440,250 L1440,320 L0,320 Z" fill="rgba(201,167,255,0.12)"/>
+          </svg>
+        </div>
+        <div class="p-layer sparkle-layer" data-depth="0.85" aria-hidden="true">
+          <span class="spark s1">✦</span><span class="spark s2">✧</span>
+          <span class="spark s3">✦</span><span class="spark s4">✧</span>
+          <span class="spark s5">❤</span>
+        </div>
+      </div>
+      <div class="hero-content" data-depth="0.2">
+        <p class="hero-badge reveal">sebuah hadiah kecil, dari aku yang paling sayang kamu</p>
+        <h1 class="hero-title reveal" id="hero-title">Hai, <em>Semestaku</em> ✨</h1>
+        <p class="hero-type reveal"><span id="hero-typewriter"></span><span class="caret"></span></p>
+        <a class="scroll-hint reveal" href="#counter" aria-label="Gulir ke bawah">
+          <span class="mouse"><span class="wheel"></span></span>
+          <span class="scroll-hint-text">gulir pelan-pelan ya</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════ PENGHITUNG WAKTU ══════════ -->
+    <section class="section" id="counter" data-nav="Waktu Kita">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">setiap detiknya berarti</span>
+        <h2 id="counter-title">Sejak kita bersama…</h2>
+      </div>
+      <div class="counter-grid">
+        <div class="count-card reveal" style="--d:.05s"><span class="count-num" id="cnt-days">0</span><span class="count-label">hari</span></div>
+        <div class="count-card reveal" style="--d:.12s"><span class="count-num" id="cnt-hours">0</span><span class="count-label">jam</span></div>
+        <div class="count-card reveal" style="--d:.19s"><span class="count-num" id="cnt-mins">0</span><span class="count-label">menit</span></div>
+        <div class="count-card reveal" style="--d:.26s"><span class="count-num" id="cnt-secs">0</span><span class="count-label">detik</span></div>
+      </div>
+      <p class="counter-note reveal" id="counter-note">…dan aku masih jatuh cinta setiap harinya.</p>
+    </section>
+
+    <!-- ══════════ CERITA KITA · TIMELINE ══════════ -->
+    <section class="section" id="story" data-nav="Cerita Kita">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">perjalanan kecil kita</span>
+        <h2>Cerita Kita 📖</h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ══════════ GALERI FOTO · POLAROID ══════════ -->
+    <section class="section" id="gallery" data-nav="Momen">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">momen yang nggak mau aku lupain</span>
+        <h2>Kotak Kenangan 📸</h2>
+      </div>
+      <div class="polaroid-wall" id="polaroid-wall"></div>
+      <p class="gallery-tip reveal">ketuk fotonya untuk lihat lebih dekat ✨</p>
+    </section>
+
+    <!-- ══════════ ALASAN AKU SAYANG KAMU ══════════ -->
+    <section class="section" id="reasons" data-nav="Alasan">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">ketuk kartunya untuk buka</span>
+        <h2>Alasan Aku Sayang Kamu 💌</h2>
+      </div>
+      <div class="reason-grid" id="reason-grid"></div>
+    </section>
+
+    <!-- ══════════ SURAT CINTA ══════════ -->
+    <section class="section" id="letter" data-nav="Surat">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">ditulis tangan, dari hati</span>
+        <h2>Surat Untukmu ✍️</h2>
+      </div>
+      <div class="letter-paper reveal" id="letter-paper">
+        <div class="letter-tape" aria-hidden="true"></div>
+        <p class="letter-greeting" id="letter-greeting"></p>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signature" id="letter-signature"></p>
+        <button class="letter-skip" id="letter-skip" type="button">tampilkan semua ⏩</button>
+      </div>
+    </section>
+
+    <!-- ══════════ KEJUTAN + KUPON CINTA ══════════ -->
+    <section class="section" id="surprise" data-nav="Kejutan">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">kalau kamu lagi kangen aku…</span>
+        <h2>Tombol Kangen 🥺</h2>
+      </div>
+      <div class="surprise-box reveal">
+        <button id="miss-btn" class="miss-btn" type="button" aria-label="Tekan kalau kangen">
+          <span class="miss-heart">❤</span>
+          <span class="miss-text">tekan aku</span>
+        </button>
+        <div class="miss-bubble" id="miss-bubble" role="status"></div>
+        <p class="miss-count" id="miss-count"></p>
+      </div>
+
+      <div class="coupon-block">
+        <h3 class="coupon-title reveal">Kupon Cinta 🎟️ <span>gosok untuk menukarkan!</span></h3>
+        <div class="coupon-row" id="coupon-row"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ PERTANYAAN TERAKHIR ══════════ -->
+    <section class="section promise" id="promise" data-nav="Janji">
+      <div class="promise-card reveal">
+        <span class="promise-ring" aria-hidden="true">💍</span>
+        <h2 id="promise-question">Mau nggak, nemenin aku terus?</h2>
+        <p class="promise-sub">jawab yang jujur ya… 🥺</p>
+        <div class="promise-btns" id="promise-btns">
+          <button id="btn-yes" class="btn-yes" type="button">Mau! 💖</button>
+          <button id="btn-no" class="btn-no" type="button">Nggak 😜</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>dibuat dengan <span class="footer-heart">❤</span> oleh <span id="footer-name">aku</span>, untuk <span id="footer-partner">kamu</span></p>
+    <p class="footer-small">setiap piksel di halaman ini mikirin kamu</p>
+  </footer>
+
+  <!-- ══════════ LIGHTBOX ══════════ -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan">
+    <div class="lightbox-inner">
+      <div class="lightbox-photo" id="lightbox-photo"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">✕</button>
+  </div>
+
+  <!-- ══════════ SELEBRASI ══════════ -->
+  <div id="celebration" class="celebration" role="dialog" aria-modal="true">
+    <div class="celebration-card">
+      <span class="celebration-emoji">🎉💖🎉</span>
+      <h2 id="celebration-title">Yeay!</h2>
+      <p id="celebration-message"></p>
+      <button id="celebration-close" class="btn-yes" type="button">peluk dulu 🤗</button>
+    </div>
+  </div>
+
+  <noscript><p style="text-align:center;padding:2rem;color:#fff">Aktifkan JavaScript untuk membuka hadiahnya ya ❤️</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
